@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# 运行数据与日志
+logs/
+*.log
+nohup.out
+
+# 本地模型与数据卷（不进仓库）
+/root/.ollama/
+grafana-data/
+prometheus-data/
+
+# 临时与系统文件
+.DS_Store
+*.swp
+.tmp/

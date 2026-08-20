@@ -1,0 +1,7 @@
+fastapi>=0.141
+uvicorn[standard]>=0.52
+requests>=2.34
+redis>=8.1
+prometheus-client>=0.26
+# 可选：中文 NER（需另装模型 zh_core_web_sm）
+# spacy>=3.8

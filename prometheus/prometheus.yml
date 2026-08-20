@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  # guardrail-api 运行在 WSL 宿主（非容器），经 host-gateway 访问
+  - job_name: guardrail-api
+    static_configs:
+      - targets: ["host.docker.internal:8000"]
