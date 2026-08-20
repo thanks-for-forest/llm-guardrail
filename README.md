@@ -1,5 +1,9 @@
 # LLM Guardrail —— 大模型应用安全防护工具
 
+[![CI](https://github.com/thanks-for-forest/llm-guardrail/actions/workflows/ci.yml/badge.svg)](https://github.com/thanks-for-forest/llm-guardrail/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/thanks-for-forest/llm-guardrail)](https://github.com/thanks-for-forest/llm-guardrail/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 在 LLM 应用（Agent / RAG）的**输入与输出两端**部署安全护栏，抵御 **Prompt 注入 / 越狱攻击 / 敏感数据泄露**，并提供全链路可观测性（Prometheus + Grafana）。
 
 > 输入侧：**LLM 自省（Self-Refine）** 语义审查 —— 不依赖易绕过的正则规则；
