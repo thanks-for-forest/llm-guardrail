@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-core:
+    name: 离线核心测试（无需 LLM/Redis/GPU）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 语法检查
+        run: python -m compileall -q src
+
+      - name: 核心单元测试（PII 规则 / JSON 解析 / 脱敏）
+        run: python -m unittest tests.test_core -v
+
+      - name: 输出检测评测（110 样本，准确率 >95% 判定）
+        run: python tests/bench/bench_output_guard.py

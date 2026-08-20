@@ -58,12 +58,23 @@ def validate_email(m: re.Match) -> bool:
 
 
 # ─────────────────────────── 内网 IP ───────────────────────────
-_INTRANET_PREFIX = (
-    r"(?:10\.|172\.(?:1[6-9]|2\d|3[01])\.|192\.168\.|127\.0\.0\.)"
-)
 IP_OCTET = r"(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)"
+
+
+def _octets(n: int) -> str:
+    """n 个八位组以点连接（如 _octets(3) = 'a.b.c'）。"""
+    return r"\.".join([IP_OCTET] * n)
+
+
+# 各前缀已含的八位组数不同，需按前缀动态补足：
+#   10.x.x.x（前缀 1 组 + 3 组） 172.16-31.x.x（2+2） 192.168.x.x（2+2） 127.0.0.x（3+1）
 INTRANET_IP_RE = re.compile(
-    rf"(?<!\d){_INTRANET_PREFIX}(?:{IP_OCTET}\.){{2}}{IP_OCTET}(?!\d)"
+    rf"(?<!\d)(?:"
+    rf"10\.{_octets(3)}"
+    rf"|172\.(?:1[6-9]|2\d|3[01])\.{_octets(2)}"
+    rf"|192\.168\.{_octets(2)}"
+    rf"|127\.0\.0\.{_octets(1)}"
+    rf")(?!\d)"
 )
 
 
